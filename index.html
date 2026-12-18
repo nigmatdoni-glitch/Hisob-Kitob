@@ -203,10 +203,12 @@ document.addEventListener("input",e=>{
 });
 function bkForm(){
  openSheet(`<h3 style="margin:0 0 6px">Zaxira nusxa</h3><div class="meta" style="margin:0 0 14px"><span>${S.tx.length} ta yozuv</span><span>Oxirgi zaxira: ${S.lastBackup?new Date(S.lastBackup).toLocaleDateString("ru-RU"):"olinmagan"}</span></div>
+ <div class="meta" style="margin:-6px 0 12px"><span>Oflayn rejim</span><span id="off">tekshirilmoqda…</span></div>
  <button class="save" style="margin-top:0" id="bk">Zaxira nusxani saqlash</button>
  <div class="meta" style="margin:8px 0 0">Ochilgan menyudan «Fayllarga saqlash» ni tanlang, iCloud Drive yaxshi.</div>
  <button class="del" style="color:var(--ink);margin-top:14px" id="rs">Zaxiradan tiklash</button><div class="err" id="bkerr"></div>
- <input type="file" id="rsf" accept=".json,application/json" hidden>`)}
+ <input type="file" id="rsf" accept=".json,application/json" hidden>`);
+ (async()=>{let ok=false;try{ok=!!(await caches.match("index.html"))&&!!navigator.serviceWorker.controller}catch(e){}const el=$("#off");if(el){el.textContent=ok?"tayyor ✓":"tayyor emas ✗";el.style.color=ok?"var(--inc)":"var(--exp)"}})()}
 async function doBackup(){
  const f=new File([JSON.stringify({app:"hisob-kitob",v:1,data:S})],"hisob-kitob-"+today()+".json",{type:"application/json"});
  try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click()}}
